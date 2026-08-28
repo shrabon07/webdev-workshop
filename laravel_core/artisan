@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Contracts\Console\Kernel;
+
+define('LARAVEL_START', microtime(true));
+
+/*
+|--------------------------------------------------------------------------
+| Application Bootstrap
+|--------------------------------------------------------------------------
+|
+| This is the entry point for the artisan CLI. It mirrors the standard
+| Laravel structure but accounts for the InfinityFree layout where the
+| application core lives inside `laravel_core/` and the public files
+| (index.php) live at the web root.
+|
+*/
+
+require __DIR__ . '/vendor/autoload.php';
+
+$app = require_once __DIR__ . '/bootstrap/app.php';
+
+$kernel = $app->make(Kernel::class);
+
+$status = $kernel->handle(
+    $input = new Symfony\Component\Console\Input\ArgvInput,
+    new Symfony\Component\Console\Output\ConsoleOutput
+);
+
+$kernel->terminate($input, $status);
+
+exit($status);

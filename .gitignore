@@ -1,0 +1,39 @@
+# =============================
+# Laravel core
+# =============================
+/laravel_core/vendor/
+/laravel_core/node_modules/
+/laravel_core/.env
+/laravel_core/.env.backup
+/laravel_core/.phpunit.result.cache
+/laravel_core/storage/*.key
+/laravel_core/storage/logs/*
+!laravel_core/storage/logs/.gitignore
+/laravel_core/storage/framework/cache/*
+!laravel_core/storage/framework/cache/.gitignore
+/laravel_core/storage/framework/sessions/*
+!laravel_core/storage/framework/sessions/.gitignore
+/laravel_core/storage/framework/views/*
+!laravel_core/storage/framework/views/.gitignore
+/laravel_core/bootstrap/cache/*.php
+/laravel_core/.phpunit.cache/
+
+# =============================
+# Frontend (node)
+# =============================
+frontend/node_modules/
+frontend/dist/
+
+# Built SPA goes into public/ on InfinityFree — commit it so it deploys with
+# the repo, but ignore local cruft that can collide:
+public/assets/
+
+# =============================
+# OS / editor
+# =============================
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp

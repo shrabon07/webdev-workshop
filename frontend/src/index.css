@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SHARABON'S WEBDEV WORK-SHOP — "ETHEREAL GLASS" DESIGN SYSTEM
+   ============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-slate-900 text-slate-100 font-sans overflow-x-hidden;
+    /* Fixed, slow-moving mesh gradient field behind everything */
+    background-color: #0f172a;
+    background-image:
+      radial-gradient(at 18% 22%, rgba(34, 211, 238, 0.22) 0, transparent 45%),
+      radial-gradient(at 82% 12%, rgba(167, 139, 250, 0.22) 0, transparent 45%),
+      radial-gradient(at 72% 78%, rgba(244, 114, 182, 0.18) 0, transparent 50%),
+      radial-gradient(at 30% 85%, rgba(59, 130, 246, 0.16) 0, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  /* The Bengali font stack auto-applies when the doc has lang="bn" */
+  html[lang='bn'] body {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-mesh-cyan/30 text-white;
+  }
+
+  /* Custom scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1120;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #22d3ee, #a78bfa, #f472b6);
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  /* ---------- Animated mesh gradient blobs (pure CSS, no JS) ---------- */
+  .mesh-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .mesh-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .mesh-blob.one {
+    width: 42vw;
+    height: 42vw;
+    top: -8%;
+    left: -6%;
+    background: radial-gradient(circle at 30% 30%, #22d3ee, transparent 70%);
+    animation: mesh-spin 26s ease-in-out infinite;
+  }
+  .mesh-blob.two {
+    width: 38vw;
+    height: 38vw;
+    top: 20%;
+    right: -8%;
+    background: radial-gradient(circle at 60% 40%, #a78bfa, transparent 70%);
+    animation: mesh-spin 32s ease-in-out infinite reverse;
+  }
+  .mesh-blob.three {
+    width: 40vw;
+    height: 40vw;
+    bottom: -10%;
+    left: 28%;
+    background: radial-gradient(circle at 50% 50%, #f472b6, transparent 70%);
+    animation: mesh-spin 38s ease-in-out infinite;
+  }
+
+  /* Subtle grain / noise overlay */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ---------- Frosted glass surfaces ---------- */
+  .glass {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/15
+           shadow-glass-inset shadow-card;
+  }
+  .glass-strong {
+    @apply bg-slate-900/70 backdrop-blur-2xl border border-white/15 shadow-card;
+  }
+  .glass-hover {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+  }
+  /* Cards: scale up + border glow on hover */
+  .glass-hover:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.25),
+      0 25px 60px -20px rgba(2, 6, 23, 0.9),
+      0 0 60px -12px rgba(167, 139, 250, 0.35);
+  }
+
+  /* ---------- Gradient text (shifts on hover) ---------- */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #22d3ee);
+    background-size: 200% auto;
+    transition: background-position 0.6s ease;
+  }
+  .text-gradient:hover {
+    background-position: right center;
+  }
+
+  /* ---------- Button presets ---------- */
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl
+           px-6 py-3 font-semibold text-white
+           bg-white/10 backdrop-blur-xl border border-white/20
+           hover:bg-white/20 transition-all duration-300
+           focus:outline-none focus:ring-2 focus:ring-mesh-purple/50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl
+           px-6 py-3 font-semibold text-slate-900
+           bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400
+           bg-size-200 bg-pos-0 hover:bg-pos-100
+           shadow-glow-purple transition-all duration-500
+           focus:outline-none focus:ring-2 focus:ring-mesh-purple/60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl
+           px-5 py-2.5 font-medium text-slate-200
+           hover:text-white hover:bg-white/10 border border-transparent
+           transition-all duration-300;
+  }
+
+  /* ---------- Floating label inputs ---------- */
+  .field {
+    @apply relative;
+  }
+  .field input,
+  .field textarea {
+    @apply w-full rounded-2xl px-4 pt-6 pb-2 text-slate-100
+           bg-white/[0.05] backdrop-blur-sm border border-white/15
+           placeholder-transparent transition-all duration-300
+           focus:outline-none focus:border-mesh-purple/70 focus:ring-2 focus:ring-mesh-purple/25;
+  }
+  .field input.is-invalid,
+  .field textarea.is-invalid {
+    @apply border-rose-400/70 focus:ring-rose-400/25;
+  }
+  .field label {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400
+           pointer-events-none transition-all duration-200 origin-left;
+  }
+  .field textarea ~ label {
+    @apply top-6 -translate-y-0;
+  }
+  .field input:focus ~ label,
+  .field input:not(:placeholder-shown) ~ label,
+  .field textarea:focus ~ label,
+  .field textarea:not(:placeholder-shown) ~ label {
+    @apply top-3 -translate-y-0 text-xs font-semibold text-mesh-cyan;
+  }
+
+  /* ---------- Satisfying checkmark success animation ---------- */
+  .success-check {
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .success-check svg {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: draw-check 0.6s 0.2s ease forwards;
+  }
+  @keyframes draw-check {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ---------- Chips / badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .badge-cyan {
+    @apply bg-cyan-400/15 text-cyan-300 border border-cyan-400/30;
+  }
+  .badge-purple {
+    @apply bg-purple-400/15 text-purple-300 border border-purple-400/30;
+  }
+  .badge-pink {
+    @apply bg-pink-400/15 text-pink-300 border border-pink-400/30;
+  }
+  .badge-emerald {
+    @apply bg-emerald-400/15 text-emerald-300 border border-emerald-400/30;
+  }
+  .badge-rose {
+    @apply bg-rose-400/15 text-rose-300 border border-rose-400/30;
+  }
+  .badge-slate {
+    @apply bg-slate-400/15 text-slate-300 border border-slate-400/30;
+  }
+
+  /* ---------- Content visibility for long lists (perf) ---------- */
+  .cvis {
+    content-visibility: auto;
+    contain-intrinsic-size: 220px;
+  }
+
+  /* ---------- Chat ---------- */
+  .chat-bubble {
+    @apply rounded-2xl px-4 py-2.5 text-sm leading-relaxed max-w-[78%] shadow-md;
+    animation: fade-in 0.35s ease;
+    content-visibility: auto;
+  }
+  .chat-bubble.customer {
+    @apply bg-gradient-to-br from-cyan-500/25 to-blue-500/20
+           border border-cyan-400/30 text-cyan-50 ml-auto;
+  }
+  .chat-bubble.admin {
+    @apply bg-white/10 border border-white/15 text-slate-100;
+  }
+  .chat-bubble.system {
+    @apply bg-purple-500/15 border border-purple-400/25 text-purple-200 text-center mx-auto;
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .bg-size-200 {
+    background-size: 200% auto;
+  }
+  .bg-pos-0 {
+    background-position: 0% center;
+  }
+  .bg-pos-100 {
+    background-position: 100% center;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

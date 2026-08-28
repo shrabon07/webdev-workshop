@@ -1,0 +1,57 @@
+# ============================================================
+# Shrabon's WebDev Work-Shop — InfinityFree .htaccess
+# ------------------------------------------------------------
+# SPA routing + API (Laravel) passthrough in a shared document root.
+# The InfinityFree document root contains BOTH:
+#   - index.html     (built React SPA)
+#   - index.php      (Laravel backend entry point)
+# ============================================================
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+    RewriteBase /
+
+    # ---- Security: block dotfiles / sensitive paths -------------------
+    RewriteRule ^(\.env|\.env\.example|\.git|artisan|composer\.(json|lock)|package\.json|phpunit\.xml|README\.md)$ - [R=404,L]
+
+    # ---- Force HTTPS (recommended on InfinityFree) ---------------------
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # ---- Browser caching for static assets ----------------------------
+    <IfModule mod_expires.c>
+        ExpiresActive On
+        ExpiresByType text/css "access plus 1 year"
+        ExpiresByType application/javascript "access plus 1 year"
+        ExpiresByType image/svg+xml "access plus 1 month"
+        ExpiresByType image/png "access plus 1 month"
+        ExpiresByType image/jpeg "access plus 1 month"
+    </IfModule>
+
+    # ---- Serve existing files/dirs directly ----------------------------
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # ---- Laravel API endpoints -> index.php ----------------------------
+    RewriteRule ^api(/.*)?$ index.php [L,QSA]
+    RewriteRule ^sanctum(/.*)?$ index.php [L,QSA]
+    RewriteRule ^storage(/.*)?$ index.php [L,QSA]
+    RewriteRule ^telescope(/.*)?$ index.php [L,QSA]
+
+    # ---- SPA (React) fallback -----------------------------------------
+    # Any other route that is not a real file is a client-side route for
+    # React Router. Serve the compiled SPA.
+    RewriteRule ^ /index.html [L]
+</IfModule>
+
+# ---- PHP version pinning for InfinityFree ------------------------------
+<FilesMatch "\.php$">
+    # AddHandler application/x-httpd-ea-php82 .php
+</FilesMatch>
+
+# ---- Protect .htaccess itself ------------------------------------------
+<Files ".htaccess">
+    Require all denied
+</Files>
